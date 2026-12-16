@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlatRate B2B — Merchant Admin</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <span>FlatRate B2B Admin</span>
+        <span class="badge">$49/mo Flat</span>
+      </div>
+      <div class="nav-links">
+        <a href="/">← Landing &amp; Simulator</a>
+      </div>
+    </nav>
+
+    <section class="section">
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin-top:0;">Create Wholesale Tier</h2>
+          <form id="tierForm" style="display:grid;gap:10px;">
+            <input id="tName" placeholder="Tier Name (e.g. Platinum Dealer)" required />
+            <input id="tTag" placeholder="Shopify Customer Tag (e.g. wholesale-platinum)" required />
+            <div class="grid-2" style="gap:8px;">
+              <select id="tType">
+                <option value="percent">% Off Retail</option>
+                <option value="fixed">$ Fixed Off Per Unit</option>
+              </select>
+              <input id="tVal" type="number" min="1" value="25" placeholder="Discount Value" required />
+            </div>
+            <div class="grid-2" style="gap:8px;">
+              <input id="tMoq" type="number" min="1" value="10" placeholder="Min Qty (MOQ)" required />
+              <input id="tMinAmt" type="number" min="0" value="250" placeholder="Min Order ($)" required />
+            </div>
+            <select id="tTerms">
+              <option value="NET_15">Net-15 Terms</option>
+              <option value="NET_30" selected>Net-30 Terms</option>
+              <option value="NET_60">Net-60 Terms</option>
+            </select>
+            <button type="submit" class="btn btn-green">+ Add Wholesale Tier</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0;">Create Net-Terms Invoice</h2>
+          <form id="invForm" style="display:grid;gap:10px;">
+            <input id="iBuyer" placeholder="Buyer Company Name *" required />
+            <input id="iEmail" type="email" placeholder="Buyer Accounts Payable Email" />
+            <div class="grid-2" style="gap:8px;">
+              <input id="iTotal" type="number" min="1" step="0.01" value="650" placeholder="Invoice Total ($)" required />
+              <select id="iTerms">
+                <option value="NET_15">Net-15</option>
+                <option value="NET_30" selected>Net-30</option>
+                <option value="NET_60">Net-60</option>
+              </select>
+            </div>
+            <button type="submit" class="btn">+ Generate Net-Terms Invoice</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="card" style="margin-bottom:20px;overflow-x:auto;">
+        <h2 style="margin-top:0;">Active Customer-Tag Tiers</h2>
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Customer Tag</th><th>Discount</th><th>MOQ</th><th>Min $</th><th>Terms</th><th></th></tr>
+          </thead>
+          <tbody id="tiersBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card" style="overflow-x:auto;">
+        <h2 style="margin-top:0;">Net-Terms Invoices</h2>
+        <table>
+          <thead>
+            <tr><th>Invoice #</th><th>Buyer</th><th>Terms</th><th>Total</th><th>Due Date</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="invoicesBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlatRate B2B — $49/mo Native Shopify Wholesale &amp; Net-Terms</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <span>FlatRate B2B</span>
+        <span class="badge">$49/mo Flat Forever</span>
+      </div>
+      <div class="nav-links">
+        <a href="#simulator">Cart Simulator</a>
+        <a href="#savings">Fee Calculator</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/app" class="btn">Merchant Admin Demo →</a>
+      </div>
+    </nav>
+
+    <section class="hero" id="simulator">
+      <div>
+        <span class="eyebrow">Built for Hybrid Shopify Stores · Zero Variant Bloat</span>
+        <h1>Native Shopify Wholesale &amp; Net-Terms — $49/mo Flat, Never Taxed on Retail Orders.</h1>
+        <p class="lead">
+          Legacy wholesale apps charge $150–$300/mo based on your total store revenue and duplicate variants behind the scenes (breaking 3PL inventory). FlatRate B2B uses native Shopify Functions &amp; Customer Tags for a flat $49/mo.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="/app" class="btn btn-green">Open Live Merchant Admin Demo →</a>
+          <a href="#pricing" class="btn btn-sec">See $49 / $99 Plans</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 6px;font-size:1.2rem;">Interactive Wholesale Cart &amp; MOQ Simulator</h2>
+        <p style="color:var(--muted);font-size:0.86rem;margin:0 0 14px;">Switch customer tags and quantities to test live wholesale pricing &amp; MOQ rules.</p>
+
+        <div class="grid-2" style="gap:10px;margin-bottom:12px;">
+          <div>
+            <label for="simTag">Customer Tag</label>
+            <select id="simTag">
+              <option value="retail">Retail Shopper (No Tag)</option>
+              <option value="wholesale-silver">wholesale-silver (20% off, MOQ 6)</option>
+              <option value="wholesale-gold" selected>wholesale-gold (35% off, MOQ 12, Net-30)</option>
+            </select>
+          </div>
+          <div>
+            <label for="simQty">Cart Quantity (Artisan Coffee @ $40 retail)</label>
+            <input type="number" id="simQty" min="1" max="100" value="12" />
+          </div>
+        </div>
+
+        <div id="simOutput" class="pill-ok">Evaluating...</div>
+      </div>
+    </section>
+
+    <section class="section" id="savings">
+      <div class="card grid-2" style="align-items:center;">
+        <div>
+          <h2 style="margin:0 0 8px;">Stop Paying Wholesale App Taxes on Retail Sales</h2>
+          <p style="color:var(--muted);font-size:0.9rem;">If 80% of your store is D2C retail, volume-based wholesale apps penalize you every month. Compare your current bill:</p>
+          <label>Current monthly wholesale app bill ($): <strong id="curFeeVal">$199</strong></label>
+          <input type="range" id="curFeeSlider" min="49" max="399" step="10" value="199" />
+        </div>
+        <div style="background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:20px;">
+          <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;font-weight:700;">Annual Savings with FlatRate B2B ($49/mo)</div>
+          <div class="price" style="color:var(--green);" id="annualSavings">$1,800/yr saved</div>
+          <div style="font-size:0.86rem;color:var(--muted);">Zero theme file edits. Clean 1-click uninstall.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2>Flat-Rate Pricing (Any Store Volume)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="eyebrow">Growth</span>
+          <h3>FlatRate B2B Growth</h3>
+          <div class="price">$49<span>/month flat</span></div>
+          <ul class="clean">
+            <li>Unlimited retail &amp; wholesale orders</li>
+            <li>Unlimited customer-tag price tiers</li>
+            <li>Native MOQ &amp; order minimum enforcement</li>
+            <li>Zero duplicated variants or theme edits</li>
+          </ul>
+          <a href="/app" class="btn" id="btnGrowth">Launch Growth Demo</a>
+        </div>
+        <div class="card" style="border-color:var(--green);">
+          <span class="eyebrow">Pro</span>
+          <h3>FlatRate B2B Pro</h3>
+          <div class="price">$99<span>/month flat</span></div>
+          <ul class="clean">
+            <li>Everything in Growth</li>
+            <li>1-Click Net-15 / Net-30 / Net-60 invoices</li>
+            <li>Printable PDF-ready wholesale statements</li>
+            <li>Priority async support</li>
+          </ul>
+          <a href="/app" class="btn btn-green" id="btnPro">Launch Pro Demo</a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="/landing.js"></script>
+</body>
+</html>

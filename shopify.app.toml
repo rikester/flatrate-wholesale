@@ -1,0 +1,23 @@
+name = "FlatRate B2B Wholesale"
+client_id = "REPLACE_WITH_SHOPIFY_API_KEY"
+application_url = "https://flatrate-wholesale.onrender.com"
+embedded = true
+
+[access_scopes]
+scopes = "read_products,write_discounts,read_customers,write_draft_orders"
+
+[auth]
+redirect_urls = [
+  "https://flatrate-wholesale.onrender.com/auth/shopify/callback"
+]
+
+[webhooks]
+api_version = "2026-01"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+  uri = "/webhooks/shopify"

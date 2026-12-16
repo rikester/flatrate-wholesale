@@ -1,0 +1,24 @@
+{
+  "name": "flatrate-wholesale",
+  "version": "1.0.0",
+  "description": "Flat-rate ($49/mo) Native Shopify B2B Wholesale Pricing, MOQ & Net-Terms App. Zero variant bloat, zero external dependencies.",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "shopify",
+    "b2b",
+    "wholesale",
+    "net-terms",
+    "moq",
+    "saas"
+  ],
+  "license": "MIT"
+}
